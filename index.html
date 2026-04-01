@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <!-- sidebar -->
+    <div class="sidebar">
+        <h2>Finance</h2>
+        <ul>
+            <li onclick="showSection('dashboard')">Dashboard</li>
+            <li onclick="showSection('transactions')">Transactions</li>
+            <li onclick="showSection('insights')">Insights</li>
+        </ul>
+    </div>
+    <!-- main -->
+    <div class="main">
+        <!-- topbar -->
+        <div class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back</p>
+            </div>
+            <div style="display:flex; gap:20px; align-items:center;">
+                <!-- role -->
+                <select id="role">
+                    <option value="admin">Admin</option>
+                    <option value="viewer">Viewer</option>
+                </select>
+                <!-- dark mode -->
+                <button id="darkToggle">🌙</button>
+            </div>
+        </div>
+        <!-- dash -->
+        <div id="dashboard-section">
+            <!-- cards -->
+            <div class="cards">
+                <div class="card income">
+                    <h3>Income</h3>
+                    <p id="income">₹0</p>
+                </div>
+                <div class="card expense">
+                    <h3>Expense</h3>
+                    <p id="expense">₹0</p>
+                </div>
+                <div class="card balance">
+                    <h3>Balance</h3>
+                    <p id="balance">₹0</p>
+                </div>
+            </div>
+            <!-- chart -->
+            <div class="chart-section">
+                <h2>Overview</h2>
+                <canvas id="chart"></canvas>
+            </div>
+            <div class="chart-section">
+                <h2>Balance Trend</h2>
+                <canvas id="lineChart"></canvas>
+            </div>
+        </div>
+        <!-- transactions -->
+        <div id="transactions-section">
+            <div class="form-section">
+                <h2>Add Transaction</h2>
+                <form id="transaction-form">
+                    <input type="text" id="desc" placeholder="Description" required>
+                    <input type="number" id="amount" placeholder="Amount" required>
+                    <select id="type">
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                    <select id="category"></select>
+                    <input type="date" id="date" required>
+                    <button type="submit">Add</button>
+                </form>
+            </div>
+            <!-- filters -->
+            <div class="transactions">
+                <h2>Transactions</h2>
+                <div class="filters">
+                    <input type="text" id="search" placeholder="Search">
+                    <select id="filter-type">
+                        <option value="all">All</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+                <!-- export buttons -->
+                <div style="margin-bottom:10px;">
+                    <button onclick="exportJSON()">Export JSON</button>
+                    <button onclick="exportCSV()">Export CSV</button>
+                </div>
+                <div id="transaction-list">
+                    <p>No transactions yet</p>
+                </div>
+            </div>
+        </div>
+        <!-- insights -->
+        <div id="insights-section" class="insights">
+            <h2>Insights</h2>
+            <p id="top-category">Top Category: -</p>
+            <p id="monthly">Monthly Insight: -</p>
+        </div>
+    </div>
+</div>
+<!-- chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+/* ===== ROOT COLORS ===== */
+:root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --text: #0f172a;
+    --subtext: #64748b;
+    --border: #e2e8f0;
+}
+
+/* ===== DARK MODE ===== */
+body.dark {
+    --bg: #020617;
+    --card: #0f172a;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --text: #e2e8f0;
+    --subtext: #94a3b8;
+    --border: #334155;
+}
+
+/* ===== GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* ===== LAYOUT ===== */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 220px;
+    background: #0f172a;
+    color: var(--subtext);
+    padding: 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 20px;
+    color: #e2e8f0;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    padding: 10px 0;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sidebar ul li:hover,
+.sidebar ul li.active {
+    color: var(--primary);
+}
+
+/* ===== MAIN ===== */
+.main {
+    flex: 1;
+    padding: 20px;
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* ===== CARDS ===== */
+.cards {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    flex: 1;
+    min-width: 180px;
+    padding: 20px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.income {
+    background: var(--success);
+}
+
+.expense {
+    background: var(--danger);
+}
+
+.balance {
+    background: var(--primary);
+}
+
+/* ===== SECTIONS ===== */
+.chart-section,
+.form-section,
+.transactions,
+.insights {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+}
+
+/* ===== CHART ===== */
+.chart-section canvas {
+    width: 100% !important;
+    max-height: 250px;
+}
+
+/* ===== FORM ===== */
+form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+form input,
+form select {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    flex: 1;
+    min-width: 120px;
+    background: var(--card);
+    color: var(--text);
+}
+
+/* ===== BUTTON ===== */
+form button {
+    padding: 10px 15px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+form button:hover {
+    background: var(--primary-hover);
+}
+
+/* ===== FILTERS ===== */
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.filters input,
+.filters select {
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--text);
+}
+
+/* ===== TRANSACTIONS ===== */
+.transactions button {
+    margin-right: 10px;
+    padding: 6px 10px;
+    border: none;
+    background: var(--subtext);
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.transactions button:hover {
+    background: #475569;
+}
+
+.transaction {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5px;
+    border-bottom: 1px solid var(--border);
+}
+
+.transaction span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.transaction.income,
+.transaction.expense {
+    color: var(--text);
+}
+
+.transaction button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.transaction button:hover {
+    transform: scale(1.2);
+}
+
+/* ===== DARK INPUT FIX ===== */
+body.dark input,
+body.dark select {
+    background: #020617;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+/* ===== DARK TOGGLE ===== */
+#darkToggle {
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#darkToggle:hover {
+    transform: scale(1.2);
+}
